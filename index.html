@@ -13,19 +13,18 @@ button{border-style:outset}
 <main>
 <marquee>*** СОЕДИНЕНИЕ УСТАНОВЛЕНО *** ТЕБЯ УЖЕ ЖДАЛИ ***</marquee>
 <h1>Ты это видишь?</h1>
-<p>Не всё то, чем кажется. Скачай картинку.</p>
+<p>Введи пароль.</p>
 <a href="key.png" download><img src="key.png" alt="картинка с секретом"></a>
 <p><input id="p" placeholder="пароль" aria-label="пароль"> <button id="b">ВОЙТИ</button></p>
 <p id="o" aria-live="polite"></p>
 </main>
-<!-- подсказка: картинки можно открывать не только как картинки. Блокнот, в самый низ -->
 <script>
-const D="nsqsaERjTm1xYHJrclFPmAAtAB8AKgAbASoAGv6TAB8BO/BrblBQaG5iWGxBYGubAT4ADQEzAA8BOwAC8VBdaVJjYG1vnvBrQ1BSaG5iUG1uYGmbAAIADgAG8G1jYG5qU1FuaGJjaGxSYVFqXq/+lg==";
+const D="nsqs3aTSoI/+2KTWvQ==";
 function go(){
  const k=new TextEncoder().encode(p.value.trim().toLowerCase());
  const a=Uint8Array.from(atob(D),(x,i)=>x.charCodeAt(0)^k[i%k.length]);
  const t=new TextDecoder().decode(a);
- o.textContent=t.startsWith("OK|")?t.slice(3):"ОТКАЗАНО В ДОСТУПЕ";
+ if(t.startsWith("OK|"))location.href=t.slice(3);else o.textContent="ОТКАЗАНО В ДОСТУПЕ";
 }
 b.onclick=go;p.onkeydown=e=>{if(e.key==="Enter")go()};
 const x=c.getContext("2d");let y=[];
