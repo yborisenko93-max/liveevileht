@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>???</title>
+<style>
+body{margin:0;background:#000;color:#0f0;font:16px "Courier New",monospace;text-align:center}
+canvas{position:fixed;inset:0;opacity:.3;z-index:-1}
+main{max-width:540px;margin:6vh auto;padding:16px;background:#000;border:2px ridge #0a0}
+img{max-width:100%}
+input,button{font:inherit;background:#000;color:#0f0;border:2px inset #0a0;padding:6px}
+button{border-style:outset}
+</style>
+<canvas id="c"></canvas>
+<main>
+<marquee>*** СОЕДИНЕНИЕ УСТАНОВЛЕНО *** ТЕБЯ УЖЕ ЖДАЛИ ***</marquee>
+<h1>Ты это видишь?</h1>
+<p>Не всё то, чем кажется. Скачай картинку.</p>
+<a href="key.png" download><img src="key.png" alt="картинка с секретом"></a>
+<p><input id="p" placeholder="пароль" aria-label="пароль"> <button id="b">ВОЙТИ</button></p>
+<p id="o" aria-live="polite"></p>
+</main>
+<!-- подсказка: картинки можно открывать не только как картинки. Блокнот, в самый низ -->
+<script>
+const D="nsqsaERjTm1xYHJrclFPmAAtAB8AKgAbASoAGv6TAB8BO/BrblBQaG5iWGxBYGubAT4ADQEzAA8BOwAC8VBdaVJjYG1vnvBrQ1BSaG5iUG1uYGmbAAIADgAG8G1jYG5qU1FuaGJjaGxSYVFqXq/+lg==";
+function go(){
+ const k=new TextEncoder().encode(p.value.trim().toLowerCase());
+ const a=Uint8Array.from(atob(D),(x,i)=>x.charCodeAt(0)^k[i%k.length]);
+ const t=new TextDecoder().decode(a);
+ o.textContent=t.startsWith("OK|")?t.slice(3):"ОТКАЗАНО В ДОСТУПЕ";
+}
+b.onclick=go;p.onkeydown=e=>{if(e.key==="Enter")go()};
+const x=c.getContext("2d");let y=[];
+function size(){c.width=innerWidth;c.height=innerHeight;y=Array(Math.ceil(c.width/16)).fill(0)}
+size();onresize=size;
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches)setInterval(()=>{
+ x.fillStyle="rgba(0,0,0,.08)";x.fillRect(0,0,c.width,c.height);
+ x.fillStyle="#0f0";x.font="16px monospace";
+ y.forEach((v,i)=>{x.fillText(Math.random()<.5?0:1,i*16,v);y[i]=v>c.height&&Math.random()>.97?0:v+16});
+},60);
+</script>
+</html>
